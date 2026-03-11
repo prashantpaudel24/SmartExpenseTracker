@@ -5,13 +5,10 @@ public class Main {
     public static void main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
-        ExpenseManager manager = new ExpenseManager();
-
         double budget = 5000;
 
         while (true) {
-
-            System.out.println("\n==== Smart Expense Tracker Pro ====");
+            System.out.println("\n==== Smart Expense Tracker ====");
             System.out.println("1. Add Expense");
             System.out.println("2. View Expenses");
             System.out.println("3. Total Expenses");
@@ -22,9 +19,7 @@ public class Main {
             scanner.nextLine();
 
             switch (choice) {
-
                 case 1:
-
                     System.out.print("Amount: ");
                     double amount = scanner.nextDouble();
                     scanner.nextLine();
@@ -35,24 +30,19 @@ public class Main {
                     System.out.print("Description: ");
                     String desc = scanner.nextLine();
 
-                    Expense expense = new Expense(amount, category, desc);
-
-                    manager.addExpense(expense);
+                    ExpenseDAO.addExpense(amount, category, desc);
 
                     if (amount > budget) {
-                        System.out.println("Budget exceeded warning!");
+                        System.out.println("⚠ Budget exceeded warning!");
                     }
-
-                    System.out.println("Expense saved.");
-
                     break;
 
                 case 2:
-                    manager.viewExpenses();
+                    ExpenseDAO.viewExpenses();
                     break;
 
                 case 3:
-                    manager.totalExpenses();
+                    ExpenseDAO.totalExpenses();
                     break;
 
                 case 4:

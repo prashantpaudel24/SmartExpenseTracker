@@ -1,1 +1,4 @@
 5000.0,cloth,new cloth
+200.0,food,dinner
+2000.0,heelo,helo
+200.0,hen,pan
